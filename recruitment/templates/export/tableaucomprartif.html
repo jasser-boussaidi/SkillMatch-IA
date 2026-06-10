@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: a4 landscape;
+            margin: 1cm;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            color: #333;
+            font-size: 10pt;
+        }
+        .header {
+            width: 100%;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #137fec;
+            padding-bottom: 10px;
+        }
+        .logo-box {
+            width: 30%;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .title-box {
+            width: 68%;
+            display: inline-block;
+            vertical-align: middle;
+            text-align: right;
+        }
+        .logo {
+            width: 55px;
+            height: 55px;
+        }
+        h1 {
+            color: #137fec;
+            margin: 0;
+            font-size: 18pt;
+        }
+        .info {
+            color: #666;
+            margin-top: 5px;
+            font-size: 10pt;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #137fec;
+            color: white;
+            padding: 8pt;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #137fec;
+        }
+        td {
+            padding: 8pt;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        .row-even {
+            background-color: #f8fafc;
+        }
+        .score-box {
+            font-weight: bold;
+            color: #137fec;
+        }
+        .badge {
+            padding: 2pt 5pt;
+            border-radius: 4pt;
+            font-size: 8pt;
+            font-weight: bold;
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 8pt;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 10px;
+        }
+        .badge-terminee {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .badge-autre {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-box">
+            {% if logo_path %}
+                <img src="{{ logo_path }}" class="logo">
+            {% else %}
+                <span style="font-weight: 800; color: #137fec; font-size: 20pt;">SkillMatch</span>
+            {% endif %}
+        </div>
+        <div class="title-box">
+            <h1>Tableau Comparatif</h1>
+            <div class="info">Offre : {{ offre.titre }} | Date : {{ generation_date }}</div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th width="20%">Candidat</th>
+                <th width="10%">Score IA</th>
+                <th width="15%">Expérience</th>
+                <th width="35%">Compétences Détectées</th>
+                <th width="10%">Statut</th>
+                <th width="10%">Décision</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr class="{% if forloop.counter|divisibleby:2 %}row-even{% endif %}">
+                <td>
+                    <div style="font-weight: bold;">{{ row.candidat_nom }}</div>
+                    <div style="font-size: 8pt; color: #64748b;">Code: {{ row.candidat_code }}</div>
+                </td>
+                <td><span class="score-box">{{ row.score_ia }}/100</span></td>
+                <td>{{ row.experience }}</td>
+                <td>
+                    {% for comp in row.competences_detectees %}
+                        <span class="badge">{{ comp }}</span>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        <span style="color: #cbd5e1;">N/A</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    <span class="badge {% if row.analyse_statut == 'terminee' %}badge-terminee{% else %}badge-autre{% endif %}">
+                        {{ row.analyse_statut|upper }}
+                    </span>
+                </td>
+                <td style="font-weight: 500;">{{ row.statut|default:"En attente" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="footer">
+        Ceci est un document généré automatiquement par SkillMatch Intelligent Recruitment Platform.
+    </div>
+</body>
+</html>

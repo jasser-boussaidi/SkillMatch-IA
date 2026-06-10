@@ -1,0 +1,14 @@
+**/__pycache__/
+*.pyc
+*.pyo
+# Frontend : exclure seulement les dossiers générés, pas le code source
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+# Secrets
+.env
+# Environnement virtuel Python
+.venv/
+# CVs générés et médias uploadés
+generated_cvs/
+media/
